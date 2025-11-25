@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HABIBA</title>
+<style>
+  body{
+    margin:0;
+    font-family: system-ui;
+    background:#ffe1f0;
+    color:#333;
+    overflow-x:hidden;
+    position:relative;
+  }
+
+  header{
+    text-align:center;
+    padding:30px 0;
+    font-size:48px;
+    font-weight:bold;
+    color:#ff1493;
+    z-index:2;
+    position:relative;
+  }
+
+  main{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:20px;
+    padding:20px;
+    z-index:2;
+    position:relative;
+  }
+
+  /* البوكسات المزخرفة */
+  .box{
+    background:#fff;
+    border-radius:16px;
+    padding:20px;
+    width:250px;
+    box-shadow:0 0 15px rgba(255,0,120,0.3);
+    text-align:center;
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+  .box:hover{
+    transform: translateY(-5px);
+    box-shadow:0 0 25px rgba(255,0,120,0.5);
+  }
+
+  /* الصور والفيديوهات */
+  img, video{
+    width:100%;
+    border-radius:12px;
+    margin-bottom:10px;
+  }
+
+  video{
+    outline:none;
+  }
+
+  /* العنوان داخل البوكس */
+  .box h3{
+    margin-top:0;
+    margin-bottom:10px;
+    color:#ff1493;
+  }
+  .box p{
+    font-size:14px;
+    line-height:1.4;
+  }
+
+  /* الزرار */
+  .btn {
+    display:inline-block;
+    padding:12px 30px;
+    margin:20px auto;
+    font-size:20px;
+    color:#fff;
+    background: linear-gradient(45deg,#ff1493,#ff69b4);
+    border:none;
+    border-radius:50px;
+    cursor:pointer;
+    text-decoration:none;
+    box-shadow:0 5px 15px rgba(255,20,147,0.4);
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+  .btn:hover {
+    transform: translateY(-5px);
+    box-shadow:0 10px 25px rgba(255,20,147,0.5);
+  }
+
+  /* قلوب متحركة */
+  .heart {
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="%23ff1493"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>') no-repeat center;
+    background-size: contain;
+    animation: floatUp linear infinite;
+    opacity: 0.8;
+    z-index:1;
+  }
+
+  @keyframes floatUp {
+    0% { transform: translateY(100vh) scale(0.5); opacity:0.6; }
+    50% { opacity:0.9; }
+    100% { transform: translateY(-10vh) scale(1); opacity:0; }
+  }
+</style>
+</head>
+<body>
+
+<header>Habiba</header>
+
+<main>
+  <!-- بوكس 1 -->
+  <div class="box">
+    <h3>دي أول صورة اتصورناها مع بعض</h3>
+    <img src="photo.jpeg" alt="صورة">
+    <p>.</p>
+  </div>
+
+  <!-- بوكس 2 -->
+  <div class="box">
+    <h3>ودا فيديو عملته ليكى</h3>
+    <video controls>
+      <source src="vedio.mp4" type="video/mp4">
+      المتصفح لا يدعم عرض الفيديو.
+    </video>
+    <p> .</p>
+  </div>
+
+  <!-- بوكس 3 -->
+  <div class="box">
+    <h3>photoo</h3>
+    <img src="photo2.jpeg" alt="صورة">
+    <p>ي.</p>
+  </div>
+
+  <!-- بوكس 4 -->
+  <div class="box">
+    <h3>TEXT</h3>
+    <p>بحبك ي نور عيونى.</p>
+  </div>
+
+  <!-- الزرار -->
+  <a href="nextpage.html" class="btn">كمل</a>
+
+</main>
+
+<script>
+  // إنشاء قلوب متحركة
+  const colors = ['#ff1493','#ff69b4','#ff85c1'];
+  function createHeart() {
+    const heart = document.createElement('div');
+    heart.className = 'heart';
+    heart.style.left = Math.random() * 100 + 'vw';
+    heart.style.animationDuration = 3 + Math.random() * 3 + 's';
+    document.body.appendChild(heart);
+    setTimeout(() => {
+      heart.remove();
+    }, 6000);
+  }
+  setInterval(createHeart, 300);
+</script>
+
+</body>
+</html>

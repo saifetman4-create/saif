@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>بوكسات مزخرفة</title>
+<style>
+  body {
+    margin:0;
+    font-family: system-ui;
+    background: linear-gradient(135deg, #ffb6c1, #ffe6f0); /* خلفية مزخرفة */
+    overflow-x: hidden;
+    position: relative;
+  }
+
+  main {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+    padding: 30px;
+    position: relative;
+    z-index: 2;
+  }
+
+  .box {
+    background: linear-gradient(145deg, #fff, #ffe6f0);
+    border-radius: 20px;
+    padding: 30px;
+    width: 250px;
+    height: 200px;
+    box-shadow: 0 0 20px rgba(255,0,120,0.4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    font-size: 22px;
+    font-weight: bold;
+    color: #ff1493;
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+
+  .box:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 0 35px rgba(255,20,147,0.6);
+  }
+
+  .heart {
+    position: absolute;
+    width: 30px;
+    height: 30px;
+    background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="%23ff1493"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>') no-repeat center;
+    background-size: contain;
+    animation: floatUp linear infinite;
+    opacity: 0.8;
+    z-index: 1;
+  }
+
+  @keyframes floatUp {
+    0% { transform: translateY(100vh) scale(0.5); opacity:0.6; }
+    50% { opacity:0.9; }
+    100% { transform: translateY(-10vh) scale(1); opacity:0; }
+  }
+
+  footer {
+    text-align: center;
+    font-size: 40px;
+    color: #ff1493;
+    margin: 50px 0;
+    position: relative;
+    z-index: 2;
+    font-weight: bold;
+  }
+
+  .footer-heart {
+    display: inline-block;
+    width: 40px;
+    height: 40px;
+    background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="%23ff1493"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>') no-repeat center;
+    background-size: contain;
+    vertical-align: middle;
+    margin: 0 10px;
+    animation: heartbeat 1s infinite;
+  }
+
+  @keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    25% { transform: scale(1.2); }
+    50% { transform: scale(1); }
+    75% { transform: scale(1.2); }
+  }
+
+  /* زر العودة */
+  .return-btn {
+    display: block;
+    margin: 20px auto;
+    padding: 12px 30px;
+    font-size: 20px;
+    font-weight: bold;
+    color: white;
+    background: #ff1493;
+    border: none;
+    border-radius: 15px;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+    text-decoration: none;
+    text-align: center;
+  }
+
+  .return-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 0 20px rgba(255,20,147,0.6);
+  }
+</style>
+</head>
+<body>
+
+<main>
+  <div class="box">يوم ما قولتلك بحبك <br>15/9/2024</div>
+  <div class="box">عموما مش معايا صور كتيره أو فيديوهات علشان أضيفها بس هبقا اعملها بعدين وهوثق كل حاجه فالموقع دا بعد كدا ولما نزعل من بعض ابقي ادخليه</div>
+  <div class="box">انا بحبك اوى ومقدرش استغنى عنك يوم واحد و متزعليش منى لو كنت زعلتك ف يوم من الايام انت نور عينى وقلبي وكل حياتى ومش مجرد كلام بس والله انت اي حاجه فدا عيونك ❤️</div>
+  <div class="box">بحبك</div>
+</main>
+
+<!-- زر العودة -->
+<a href="index.html" class="return-btn">Return</a>
+
+<footer>
+  S <span class="footer-heart"></span> H
+</footer>
+
+<script>
+  function createHeart() {
+    const heart = document.createElement('div');
+    heart.className = 'heart';
+    heart.style.left = Math.random() * 100 + 'vw';
+    heart.style.width = 20 + Math.random() * 20 + 'px';
+    heart.style.height = heart.style.width;
+    heart.style.animationDuration = 3 + Math.random() * 4 + 's';
+    document.body.appendChild(heart);
+    setTimeout(() => {
+      heart.remove();
+    }, 7000);
+  }
+
+  setInterval(() => {
+    for(let i=0;i<3;i++){
+      createHeart();
+    }
+  }, 300);
+</script>
+
+</body>
+</html>

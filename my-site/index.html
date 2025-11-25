@@ -1,0 +1,130 @@
+P<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>صفحة الدخول</title>
+<style>
+  body{
+    margin:0;
+    height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:#ffe1f0;
+    font-family:system-ui;
+    overflow:hidden;
+    position:relative;
+  }
+
+  /* خلفية القلوب */
+  .heart{
+    position:absolute;
+    width:40px;  /* أكبر */
+    height:40px; /* أكبر */
+    background:#ff69b4; /* لون أوضح */
+    transform:rotate(45deg);
+    animation: floatUp 8s linear infinite;
+    opacity:0.8; /* أوضح */
+  }
+  .heart:before,
+  .heart:after{
+    content:"";
+    position:absolute;
+    width:40px;  /* أكبر */
+    height:40px; /* أكبر */
+    background:#ff69b4;
+    border-radius:50%;
+  }
+  .heart:before{ left:-20px; }
+  .heart:after{ top:-20px; }
+
+  @keyframes floatUp{
+    0%{ transform:translateY(120vh) scale(1) rotate(45deg); }
+    100%{ transform:translateY(-20vh) scale(1.6) rotate(45deg); }
+  }
+
+  /* حروف H و S */
+  .letter{
+    position:absolute;
+    font-size:120px; /* أكبر بكثير */
+    font-weight:bold;
+    color:#ff1493; /* لون أقوى */
+    opacity:0.6; /* أوضح */
+    animation: floatLetter 6s ease-in-out infinite alternate;
+  }
+
+  @keyframes floatLetter{
+    0%{ transform:translateY(0); }
+    100%{ transform:translateY(-50px); }
+  }
+
+  .box{
+    background:#fff;
+    padding:30px;
+    border-radius:16px;
+    width:300px;
+    box-shadow:0 0 20px rgba(255,0,120,0.3);
+    text-align:center;
+    position:relative;
+    z-index:10;
+  }
+
+  input{
+    width:100%;
+    padding:10px;
+    border:2px solid #ff7ab8;
+    border-radius:10px;
+    margin-top:10px;
+    font-size:16px;
+  }
+  button{
+    margin-top:15px;
+    width:100%;
+    padding:10px;
+    background:#ff7ab8;
+    border:0;
+    border-radius:10px;
+    color:#fff;
+    font-size:17px;
+    cursor:pointer;
+  }
+</style>
+</head>
+<body>
+
+<!-- حروف H و S -->
+<div class="letter" style="left:10%; top:15%;">H</div>
+<div class="letter" style="right:15%; top:50%;">S</div>
+
+<!-- قلوب كتير -->
+<script>
+  for(let i=0; i<20; i++){
+    let h = document.createElement("div");
+    h.className = "heart";
+    h.style.left = Math.random()*100 + "vw";
+    h.style.animationDuration = (6 + Math.random()*5) + "s";
+    h.style.opacity = 0.6 + Math.random()*0.4; // أوضح
+    document.body.appendChild(h);
+  }
+</script>
+
+<div class="box">
+  <h2>enter the password</h2>
+  <input id="pass" type="password" placeholder="••••••">
+  <button onclick="go()">enter</button>
+</div>
+
+<script>
+  function go(){
+    const p = document.getElementById('pass').value;
+    if(p === "562007"){ 
+      window.location.href = "main.html";
+    }else{
+      alert("false password !");
+    }
+  }
+</script>
+
+</body>
+</html>
